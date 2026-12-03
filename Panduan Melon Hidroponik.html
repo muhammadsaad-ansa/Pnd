@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panduan Melon Hidroponik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f8ec;--surface:#ffffff;--ink:#16301f;--muted:#4d6354;--leaf:#2c6b3b;--net:#cfdca0;--flesh:#e8912a;--line:#d5dfc2;--warn:#fff1d6;--warnink:#6a4210;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c14;--surface:#172a1d;--ink:#e8f0dc;--muted:#a3b8a6;--leaf:#7cc78a;--net:#3a5a3c;--flesh:#f0a550;--line:#2a4230;--warn:#3a2c12;--warnink:#f2d9a8;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c14;--surface:#172a1d;--ink:#e8f0dc;--muted:#a3b8a6;--leaf:#7cc78a;--net:#3a5a3c;--flesh:#f0a550;--line:#2a4230;--warn:#3a2c12;--warnink:#f2d9a8;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Figtree,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.12;margin:0}
+a{color:var(--leaf)}
+:focus-visible{outline:3px solid var(--flesh);outline-offset:2px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav ul{display:flex;gap:6px;list-style:none;margin:0;padding:10px 16px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav a{display:block;padding:6px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--line)}
+nav a:hover{background:var(--net)}
+header{padding:44px 20px 28px;max-width:760px;margin:0 auto}
+h1{font-size:clamp(40px,10vw,68px);font-weight:800;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:19px;max-width:34em;margin:16px 0 0}
+.net{height:14px;margin:28px 0 0;border-radius:7px;background:
+ repeating-linear-gradient(45deg,transparent 0 6px,var(--net) 6px 7px),
+ repeating-linear-gradient(-45deg,transparent 0 6px,var(--net) 6px 7px);border:1px solid var(--net)}
+main{max-width:760px;margin:0 auto;padding:0 20px 60px}
+.jadwal{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 18px 10px;margin:8px 0 8px}
+.jadwal h2{font-size:24px;padding:14px 0 4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:480px;font-size:15.5px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600;white-space:nowrap}
+section{padding-top:44px}
+.step{display:flex;gap:14px;align-items:baseline}
+.step span{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--leaf);color:var(--bg);font:700 17px "Bricolage Grotesque",sans-serif;transform:translateY(-3px)}
+section h2{font-size:clamp(26px,6vw,34px);font-weight:700}
+.when{margin:6px 0 0 52px;color:var(--flesh);font-weight:600;font-size:15px}
+.body{margin-left:52px}
+@media (max-width:520px){.when,.body{margin-left:0}.step{margin-bottom:0}}
+.body p{margin:12px 0}
+.body ul,.body ol{padding-left:1.25em;margin:12px 0}
+.body li{margin:6px 0}
+.note{background:var(--warn);color:var(--warnink);border-radius:10px;padding:12px 14px;font-size:15.5px;margin:16px 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.card h3{font-size:19px;margin-bottom:4px}
+.card p{margin:4px 0;font-size:16px}
+footer{max-width:760px;margin:0 auto;padding:0 20px 48px;color:var(--muted);font-size:14.5px}
+.vid{margin:14px 0 6px}.vid video{display:block;width:100%;max-height:72vh;border-radius:12px;background:#000}.vid figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+</style>
+</head>
+<body>
+<nav aria-label="Daftar bagian"><ul>
+<li><a href="#sterilisasi">Sterilisasi</a></li><li><a href="#nutrisi">Nutrisi AB mix</a></li><li><a href="#semai">Semai</a></li><li><a href="#pindah">Pindah tanam</a></li><li><a href="#topping">Topping</a></li><li><a href="#polinasi">Polinasi</a></li><li><a href="#seleksi">Seleksi buah</a></li><li><a href="#foliar">Foliar</a></li><li><a href="#panen">Panen</a></li><li><a href="#brix">Tes brix</a></li>
+</ul></nav>
+
+<header>
+<h1>Panduan melon hidroponik</h1>
+<p class="lead">Dari sterilisasi greenhouse sampai tes brix, disusun berurutan sesuai siklus tanam. Isinya dirangkum dari 10 video praktik di kebun.</p>
+<div class="net" aria-hidden="true"></div>
+</header>
+
+<main>
+<div class="jadwal">
+<h2>Jadwal ringkas</h2>
+<div class="scroll"><table>
+<tr><th>Waktu</th><th>Yang dikerjakan</th></tr>
+<tr><td>Sebelum tanam</td><td>Sterilisasi greenhouse dan jalur fertigasi, siapkan pekatan A dan B</td></tr>
+<tr><td>Semai</td><td>Rendam 12 jam, peram 36 jam, tanam di tray</td></tr>
+<tr><td>3 HSS</td><td>Buang cangkang biji yang menutupi daun</td></tr>
+<tr><td>± 7 HSS</td><td>Daun sejati muncul, mulai beri air nutrisi, lalu pindah tanam sore hari</td></tr>
+<tr><td>Ruas 8 ke atas</td><td>Polinasi, tandai tanggalnya</td></tr>
+<tr><td>5–7 HSP</td><td>Seleksi buah, sisakan 3 calon, lalu satu terbaik</td></tr>
+<tr><td>30–40 HST</td><td>Foliar Gen H Senyummu dan Esensial</td></tr>
+<tr><td>45 HST</td><td>Mulai kalsium (menyan madu)</td></tr>
+<tr><td>50 HST</td><td>Mulai K-Seaweed untuk rasa manis</td></tr>
+<tr><td>± 67–68 HST</td><td>Tes brix, lalu panen</td></tr>
+</table></div>
+<p style="font-size:14.5px;color:var(--muted);margin:8px 0 6px">HSS: hari setelah semai. HST: hari setelah tanam. HSP: hari setelah polinasi.</p>
+</div>
+
+<section id="sterilisasi">
+<div class="step"><span>1</span><h2>Sterilisasi greenhouse</h2></div>
+<p class="when">Sebelum tanam</p>
+<div class="body"><figure class="vid"><video controls playsinline preload="metadata" src="/_blob/8bc547e1895ec9e36e310699ebe64fe3#t=0.5" aria-label="Video: sterilisasi greenhouse"></video><figcaption>Video: sterilisasi greenhouse</figcaption></figure>
+<h3 style="font-size:19px;margin-top:14px">Seluruh bangunan</h3>
+<ol>
+<li>Tahap pertama: semprot semua greenhouse dengan Bayclin dosis tinggi, sekitar 2 ml per liter.</li>
+<li>Tahap kedua: semprot insektisida seperti Curacron atau Avidor, atau yang sejenis dan biasa dipakai di greenhouse Anda.</li>
+<li>Semprot semuanya: insect net, tiang bambu, dan area media tanam.</li>
+</ol>
+<p class="note">Di musim hujan (sekitar Desember–Januari), lakukan sterilisasi lebih intens.</p>
+<h3 style="font-size:19px;margin-top:14px">Jalur fertigasi tetes</h3>
+<ol>
+<li>Matikan semua line terlebih dahulu.</li>
+<li>Nyalakan satu line per giliran, lalu buka ujung pipanya supaya larutan sterilisasi mengalir keluar.</li>
+<li>Biarkan terbuka beberapa saat sampai seluruh jalur terbilas, lalu lanjut ke line berikutnya.</li>
+</ol>
+</div>
+</section>
+
+<section id="nutrisi">
+<div class="step"><span>2</span><h2>Membuat pekatan AB mix</h2></div>
+<p class="when">Sebelum tanam</p>
+<div class="body"><figure class="vid"><video controls playsinline preload="metadata" src="/_blob/3cbf21e135aaaf8e12103001d81c71d9#t=0.5" aria-label="Video: membuat pekatan AB mix"></video><figcaption>Video: membuat pekatan AB mix</figcaption></figure>
+<p>AB mix Melon tersedia dalam kemasan 50 liter dan 100 liter. Video memakai kemasan 20 liter karena itu untuk kebun percobaan. Setiap paket berisi pupuk A dan pupuk B (makro dan mikro), ditambah biostimulan agar tanaman lebih gemuk.</p>
+<ol>
+<li>Siapkan toren sesuai kapasitas paket. Contoh di video: 20 liter.</li>
+<li>Isi air sedikit, masukkan pupuk padat A (makro), lalu pupuk mikronya.</li>
+<li>Aduk sampai larut, tambahkan air sampai penuh sesuai ukuran toren. Hasilnya <b>pekatan A</b> berwarna merah.</li>
+<li>Ulangi untuk pupuk B: masukkan makro B, mikro, lalu biostimulan. Penuhkan air untuk mendapat <b>pekatan B</b>.</li>
+</ol>
+<p class="note">Rekomendasi di video: beli kemasan 100 liter (paling ideal), minimal 50 liter untuk kebun skala 1.000 tanaman.</p>
+</div>
+</section>
+
+<section id="semai">
+<div class="step"><span>3</span><h2>Benih dan semai</h2></div>
+<p class="when">0–7 HSS</p>
+<div class="body"><figure class="vid"><video controls playsinline preload="metadata" src="/_blob/bbce6e7aba818259ce315bb89218b8c1#t=0.5" aria-label="Video: benih dan semai"></video><figcaption>Video: benih dan semai</figcaption></figure>
+<p>Pilih benih melon premium, misalnya sweet hami dari Cina.</p>
+<ol>
+<li>Rendam benih 12 jam dalam air baku.</li>
+<li>Tiriskan, lalu peram sekitar 36 jam di suhu ruang.</li>
+<li>Campur media semai: cocopeat dan peatmoss, aduk sampai rata. Perbandingan persisnya ada di video semai.</li>
+<li>Isi tray semai 50 atau 72 lubang.</li>
+<li>Benih yang sudah bertunas ditancapkan dengan tunas akar menghadap ke bawah, lalu tutup media tipis saja. Dengan begitu tumpi daun langsung muncul ke atas.</li>
+</ol>
+<h3 style="font-size:19px;margin-top:14px">Perawatan bibit</h3>
+<ul>
+<li><b>Usia 3 HSS:</b> kalau cangkang biji masih menutupi daun, bantu buang. Daun kotiledon akan mekar lebih cepat dan sempurna.</li>
+<li><b>Sebelum daun sejati muncul:</b> siram air biasa sehari sekali, jaga media tetap lembab.</li>
+<li><b>Usia ± 7 HSS, daun sejati sudah muncul:</b> beri air nutrisi.</li>
+<li>Siram pagi atau sore. Siang hari larutan nutrisi bisa membakar daun sejati.</li>
+</ul>
+</div>
+</section>
+
+<section id="pindah">
+<div class="step"><span>4</span><h2>Pindah tanam</h2></div>
+<p class="when">Sekitar 7 HSS, sore hari</p>
+<div class="body"><figure class="vid"><video controls playsinline preload="metadata" src="/_blob/b03b22d1702272b474d9b307e6e0679a#t=0.5" aria-label="Video: pindah tanam"></video><figcaption>Video: pindah tanam</figcaption></figure>
+<ol>
+<li>Basahi media semai dengan air baku sampai benar-benar basah, supaya bibit mudah keluar dari tray.</li>
+<li>Pencet tray dari bagian bawah dan angkat bibit. Jaga akar jangan sampai putus.</li>
+<li>Buat lubang di media tanam, lalu tancapkan bibit di bagian pinggir.</li>
+<li>Kocor air baku dengan gerakan memutar di sekitar media supaya tanaman cepat beradaptasi.</li>
+<li>Bersihkan dripper agar air menetes lancar.</li>
+</ol>
+<p class="note">Pindah tanam sore hari lebih baik: bibit tidak langsung kena matahari, dan malamnya tumbuh lebih cepat.</p>
+</div>
+</section>
+
+<section id="topping">
+<div class="step"><span>5</span><h2>Topping dan pruning</h2></div>
+<p class="when">Setelah tanaman cukup tinggi</p>
+<div class="body"><figure class="vid"><video controls playsinline preload="metadata" src="/_blob/83363433ba0b4a971b70608759282cbb#t=0.5" aria-label="Video: topping dan pruning"></video><figcaption>Video: topping dan pruning</figcaption></figure>
+<ol>
+<li>Hitung daun dari bawah. Sekitar 22 sampai 30 daun sudah cukup.</li>
+<li>Potong pucuk di atas daun target.</li>
+<li>Pangkas (pruning) semua tunas air di ketiak daun supaya tidak tumbuh cabang baru.</li>
+<li>Lilitkan batang kembali ke tali rambat.</li>
+</ol>
+<p class="note">Kalau ada serangan hama, segera topping. Dengan 22 daun, buah masih bisa besar.</p>
+</div>
+</section>
+
+<section id="polinasi">
+<div class="step"><span>6</span><h2>Polinasi</h2></div>
+<p class="when">Mulai ruas ke-7 ke atas</p>
+<div class="body"><figure class="vid"><video controls playsinline preload="metadata" src="/_blob/0fac68ad037fb4db41dd815df5771f9f#t=0.5" aria-label="Video: polinasi"></video><figcaption>Video: polinasi</figcaption></figure>
+<ul>
+<li>Buang bunga di ruas 1 sampai 4. Standar polinasi mulai dari ruas 7 ke atas.</li>
+<li>Ruas 7 hanya untuk percobaan. Buah biasanya dipelihara mulai ruas 8 sampai 10.</li>
+<li><b>Bunga jantan</b> ada di cabang utama, di ketiak ruas. Tidak ada benjolan di bawah bunganya.</li>
+<li><b>Bunga betina</b> punya benjolan calon buah dan tumbuh di cabang samping dekat daun bendera.</li>
+</ul>
+<h3 style="font-size:19px;margin-top:14px">Cara 1: manual</h3>
+<ol>
+<li>Petik bunga jantan, lepas kelopaknya sampai tinggal benang sari.</li>
+<li>Oleskan benang sari ke putik bunga betina sampai serbuk merata.</li>
+<li>Tandai di daun bendera (lihat bagian Panen).</li>
+</ol>
+<h3 style="font-size:19px;margin-top:14px">Cara 2: cairan polinasi</h3>
+<p>Pengganti polinasi manual, lebih praktis. Bisa dipakai pada bunga yang mekar sehari kemudian (H-1) sampai dua hari kemudian (H-2). Video menyarankan waktu pagi sampai maksimal jam 8, atau sore setelah jam 4, saat suhu tidak terlalu panas (sekitar 30 derajat).</p>
+<ol>
+<li>Siapkan wadah yang pas untuk mencelup.</li>
+<li>Celupkan bakal buah sampai cairan menutup merata. Pastikan semua sisi terkena.</li>
+<li>Pastikan cairan merata supaya buah tumbuh simetris dan tidak benjol.</li>
+</ol>
+</div>
+</section>
+
+<section id="seleksi">
+<div class="step"><span>7</span><h2>Seleksi buah</h2></div>
+<p class="when">5–7 HSP</p>
+<div class="body"><figure class="vid"><video controls playsinline preload="metadata" src="/_blob/5c27eb6ceb7fbdc1a7ff8a73a0aca22e#t=0.5" aria-label="Video: seleksi buah"></video><figcaption>Video: seleksi buah</figcaption></figure>
+<ol>
+<li>Hitung ruas dari bawah. Program pembuahan biasanya mulai ruas 8, 9, dan 10.</li>
+<li>Cukup tiga calon buah yang dipolinasi.</li>
+<li>Pilih satu yang paling simetris, paling cepat membesar, dan paling sesuai bentuk genetiknya.</li>
+<li>Gunting calon buah lainnya. Ruas yang kecil langsung dibuang.</li>
+</ol>
+<div class="card"><h3>Pilih ruas yang mana?</h3>
+<p><b>Ruas makin atas:</b> buah makin besar, tetapi kualitas menurun.</p>
+<p><b>Ruas makin bawah:</b> cepat manis, tetapi bobotnya lebih ringan.</p></div>
+<p>Hasil seleksi yang baik: tidak ada bagian yang benjol atau tidak simetris.</p>
+</div>
+</section>
+
+<section id="foliar">
+<div class="step"><span>8</span><h2>Pupuk foliar</h2></div>
+<p class="when">30–53 HST dan seterusnya</p>
+<div class="body"><figure class="vid"><video controls playsinline preload="metadata" src="/_blob/67609c1c5814348124b065d2b795b110#t=0.5" aria-label="Video: pupuk foliar"></video><figcaption>Video: pupuk foliar</figcaption></figure>
+<p>Foliar artinya pemupukan lewat daun. Dosis lengkap ada di belakang kemasan masing-masing.</p>
+<div class="scroll"><table>
+<tr><th>Produk</th><th>Fungsi</th><th>Jadwal dan dosis</th></tr>
+<tr><td>Gen H Senyummu</td><td>Mineral esensial dan asam amino. Vigor lebih baik, tanaman tidak stres.</td><td>Semprot rutin, interval 5 hari</td></tr>
+<tr><td>Esensial</td><td>Pembesar buah</td><td>30, 35, dan 40 HST (5 kali penyemprotan di video), 1 ml per liter</td></tr>
+<tr><td>BioNorMa</td><td>Vigor, tanaman lebih gemuk, daun mengilap</td><td>1 g per liter untuk semprot, atau 2 g per 5 liter pekatan B</td></tr>
+<tr><td>Menyan madu (kalsium)</td><td>Buah tidak pecah, net tidak jadi cakar ayam</td><td>Mulai 45 HST, tiap 7 hari, 1 ml per liter</td></tr>
+<tr><td>K-Seaweed</td><td>Memaniskan buah secara alami</td><td>Mulai 50 HST, lalu 53 HST, setelah itu tiap 3 hari sampai brix sesuai target. 1 g per liter</td></tr>
+</table></div>
+<p>Standar melon premium: brix 15. Biasanya K-Seaweed masuk sekitar tiga kali untuk mencapainya.</p>
+<p class="note">Semprot pagi sebelum matahari terik, dan pastikan hari cerah supaya pupuk cepat terserap dan daun tidak lembap lama. Jangan menyemprot di hari mendung: kelembapan tinggi memicu jamur. Aturan ini juga berlaku untuk insektisida.</p>
+</div>
+</section>
+
+<section id="panen">
+<div class="step"><span>9</span><h2>Penandaan dan panen</h2></div>
+<p class="when">Sepanjang masa buah, panen ± 65–70 HST</p>
+<div class="body"><figure class="vid"><video controls playsinline preload="metadata" src="/_blob/bcd185798ae2c1694fb09c1e5b9a6d46#t=0.5" aria-label="Video: penandaan dan panen"></video><figcaption>Video: penandaan dan panen</figcaption></figure>
+<h3 style="font-size:19px;margin-top:14px">Tandai hari polinasi</h3>
+<p>Tulis tanggal di daun bendera, atau tempel tape tool berbeda warna per hari. Contoh di video: hari pertama polinasi satu warna, hijau untuk hari ke-2, kuning untuk hari ke-3.</p>
+<h3 style="font-size:19px;margin-top:14px">Ciri buah masak</h3>
+<ul>
+<li>Daun bendera mulai muncul bintik-bintik kuning. Ini tanda buah sudah manis.</li>
+<li>Sweet hami: warna kulit tidak lagi hijau, tetapi ada semburat kuning.</li>
+</ul>
+<h3 style="font-size:19px;margin-top:14px">Cara memanen melon premium</h3>
+<ol>
+<li>Buang daun bendera.</li>
+<li>Potong tangkai sehingga berbentuk <b>T</b>. Ini wajib untuk melon premium.</li>
+<li>Letakkan buah di tempat teduh.</li>
+</ol>
+</div>
+</section>
+
+<section id="brix">
+<div class="step"><span>10</span><h2>Tes brix</h2></div>
+<p class="when">± 67–68 HST</p>
+<div class="body"><figure class="vid"><video controls playsinline preload="metadata" src="/_blob/cdae068b3aa2a1d9a233630d6924e9a2#t=0.5" aria-label="Video: tes brix"></video><figcaption>Video: tes brix</figcaption></figure>
+<p>Brix mengukur kadar gula. Video menunjukkan dua alat.</p>
+<ul>
+<li><b>Refraktometer digital:</b> dipakai pada sunrise hami dari Vietnam, usia 68 HST.</li>
+<li><b>Refraktometer analog:</b> dipakai pada sweet hami dari Cina. Ambil sampel dari daging buah, bukan bagian yang menempel pada biji.</li>
+</ul>
+<p>Contoh hasil: sweet hami usia 67 HST mencapai brix 18%.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>Video di setiap bagian bisa diputar langsung; ukurannya cukup besar, jadi gunakan Wi-Fi bila perlu. Panduan ini dirangkum dari subtitle di 10 video. Beberapa angka di video tidak terbaca jelas, misalnya rasio cocopeat dan peatmoss, lama pembilasan jalur fertigasi, dan dosis kemasan Gen H Senyummu. Untuk angka tersebut, ikuti video atau label produk.</p>
+</footer>
+</body>
+</html>
